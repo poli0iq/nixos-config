@@ -6,6 +6,8 @@
     extensions = [
       "nix"
       "typst"
+      "meson"
+      "dockerfile"
       "wakatime"
     ];
 
