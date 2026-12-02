@@ -196,7 +196,7 @@
     );
   };
 
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   programs.fish = {
     enable = true;
