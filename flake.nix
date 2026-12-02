@@ -42,6 +42,11 @@
       flake = false;
     };
 
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     albumwm = {
       url = "github:poli0iq/albumwm";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -52,6 +57,7 @@
     {
       nixpkgs,
       home-manager,
+      nix-darwin,
       lanzaboote,
       nvf,
       nix-index-database,
@@ -92,6 +98,15 @@
             lanzaboote.nixosModules.lanzaboote
           ];
         };
+
+      darwinConfigurations.sayaka = nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          { networking.hostName = "sayaka"; }
+
+          ./darwin
+        ];
+      };
 
       homeConfigurations =
         let
