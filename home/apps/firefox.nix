@@ -1,16 +1,7 @@
 { pkgs, inputs, ... }:
 {
-  xdg.configFile."mozilla/firefox/default/chrome/firefox-gnome-theme".source =
-    inputs.firefox-gnome-theme;
   programs.firefox = {
     enable = true;
-
-    package = pkgs.firefox.override {
-      nativeMessagingHosts = with pkgs; [
-        gnomeExtensions.gsconnect
-        gnome-browser-connector
-      ];
-    };
 
     profiles.default = {
       isDefault = true;
@@ -18,43 +9,20 @@
       extensions.packages = with pkgs.nur.repos.rycee.firefox-addons; [
         ublock-origin
         bitwarden
-        gsconnect
-        gnome-shell-integration
       ];
 
       settings = {
-        # GNOME fonts
-        "font.default.x-western" = "sans-serif";
-        "font.name.sans-serif.x-western" = "Adwaita Sans";
-        "font.name.serif.x-western" = "DejaVu Serif";
-        "font.name.monospace.x-western" = "Adwaita Mono";
-
-        "font.default.x-cyrillic" = "sans-serif";
-        "font.name.sans-serif.x-cyrillic" = "Adwaita Sans";
-        "font.name.serif.x-cyrillic" = "DejaVu Serif";
-        "font.name.monospace.x-cyrillic" = "Adwaita Mono";
-
         "browser.tabs.unloadOnLowMemory" = true;
 
         # STOP FUCKING HTML ENCODING CYRILLIC TEXT ON URL COPY
         "browser.urlbar.decodeURLsOnCopy" = true;
-
-        # The default is 2 (which means "only if inside flatpak")
-        "widget.use-xdg-desktop-portal.file-picker" = 1;
 
         #"privacy.resistFingerprinting" = false;
         #"privacy.fingerprintingProtection" = false;
         #"privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme";
       };
 
-      userChrome = ''
-        @import "firefox-gnome-theme/userChrome.css";
-      '';
-      userContent = ''
-        @import "firefox-gnome-theme/userContent.css";
-      '';
       extraConfig = ''
-        ${builtins.readFile "${inputs.firefox-gnome-theme}/configuration/user.js"}
         ${builtins.readFile "${inputs.betterfox}/user.js"}
 
         // Bring back search autosuggestions that are disabled by betterfox

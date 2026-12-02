@@ -4,6 +4,9 @@
   config,
   ...
 }:
+let
+  os = pkgs.stdenv.hostPlatform.parsed.kernel.name;
+in
 {
   programs.home-manager.enable = true;
 
@@ -17,21 +20,14 @@
     ./starship
 
     ./apps
-
-    ./solaar.nix
   ];
 
-  home = {
-    homeDirectory = "/home/${config.home.username}";
+  home.sessionVariables = {
+    EDITOR = "nvim";
+    VISUAL = "nvim";
 
-    sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
-      NIXOS_OZONE_WL = 1;
-
-      # It's annoying and useless since I already have status in fish
-      DEVENV_TUI = false;
-    };
+    # It's annoying and useless since I already have status in fish
+    DEVENV_TUI = false;
   };
 
   home.packages = with pkgs; [
@@ -40,11 +36,8 @@
     ripgrep
     pdfgrep
     file
-    xdg-utils
-    wl-clipboard
     android-tools
     socat
-    bubblewrap
 
     # dev
     clang
@@ -56,9 +49,7 @@
         ipython
       ]
     ))
-    valgrind
     gdb
-    strace
     wakatime-cli
 
     # ctf
@@ -72,24 +63,9 @@
     ))
   ];
 
-  # nicely reload system units when changing configs
-  # and also set global session variables in a way
-  # that they will also be available to user services and all started programs,
-  # not just those that was started via shell
-  systemd.user = {
-    startServices = "sd-switch";
-    sessionVariables = {
-      EDITOR = "nvim";
-      VISUAL = "nvim";
-      NIXOS_OZONE_WL = 1;
-    };
-  };
-
   programs.fzf = {
     enable = true;
   };
-
-  services.ssh-agent.enable = true;
 
   programs.git = {
     enable = true;
@@ -235,7 +211,12 @@
     settings = {
       base_url = "https://bw.stupid.fish";
       email = "poli@0iq.dev";
-      pinentry = pkgs.pinentry-gnome3;
+      pinentry =
+        {
+          linux = pkgs.pinentry-gnome3;
+          darwin = pkgs.pinentry_mac;
+        }
+        .${os};
     };
   };
 
@@ -247,7 +228,12 @@
 
     settings = {
       logo = {
-        source = "nixos_old_small";
+        source =
+          {
+            linux = "nixos_old_small";
+            darwin = "macOS_small";
+          }
+          .${os};
         padding = {
           top = 1;
           left = 2;

@@ -7,6 +7,7 @@
 {
   imports = [
     ./apps
+    ./firefox.nix
     ./fix-display.nix
   ];
 

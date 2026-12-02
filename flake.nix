@@ -96,30 +96,43 @@
       homeConfigurations =
         let
           makeHomeConfiguration =
-            username: modules:
+            system: username: modules:
+            let
+              pkgs = nixpkgs.legacyPackages.${system};
+            in
             home-manager.lib.homeManagerConfiguration {
-              pkgs = nixpkgs.legacyPackages.x86_64-linux;
+              inherit pkgs;
               extraSpecialArgs = { inherit inputs; };
               modules = [
                 { home.username = username; }
 
                 ./home
-                ./home/gnome
                 nvf.homeManagerModules.default
                 nix-index-database.homeModules.nix-index
                 nur.modules.homeManager.default
               ]
+              ++ (
+                if pkgs.stdenv.hostPlatform.isLinux then
+                  [
+                    ./home/linux
+                    ./home/gnome
+                  ]
+                else
+                  [ ./home/darwin ]
+              )
               ++ modules;
             };
         in
         {
-          "poli" = makeHomeConfiguration "poli" [ ];
+          "poli" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
 
-          "poli@madoka" = makeHomeConfiguration "poli" [ ];
+          "poli@madoka" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
 
-          "poli@mami" = makeHomeConfiguration "poli" [ ];
+          "poli@mami" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
 
-          "polina@madoka" = makeHomeConfiguration "polina" [ { accountType = "work"; } ];
+          "polina@madoka" = makeHomeConfiguration "x86_64-linux" "polina" [ { accountType = "work"; } ];
+
+          "polina@sayaka" = makeHomeConfiguration "aarch64-darwin" "polina" [ { accountType = "work"; } ];
         };
     };
 }
