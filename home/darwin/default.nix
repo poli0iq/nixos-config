@@ -12,6 +12,27 @@
     run chmod -R u+w "$dest"
   '';
 
+  targets.darwin.defaults = {
+    "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+      # Switch to Desktop 1-10, ^[1-90] by default.
+      "118".enabled = true;
+      "119".enabled = true;
+      "120".enabled = true;
+      "121".enabled = true;
+      "122".enabled = true;
+      "123".enabled = true;
+      "124".enabled = true;
+      "125".enabled = true;
+      "126".enabled = true;
+      "127".enabled = true;
+    };
+  };
+
+  # Apply without relogin.
+  home.activation.reloadDarwinDefaults = lib.hm.dag.entryAfter [ "setDarwinDefaults" ] ''
+    run /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+  '';
+
   # Remap Caps Lock to Backspace globally.
   launchd.agents.caps-lock-backspace = {
     enable = true;
