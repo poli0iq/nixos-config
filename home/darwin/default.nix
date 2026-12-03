@@ -13,6 +13,11 @@
   '';
 
   targets.darwin.defaults = {
+    NSGlobalDomain = {
+      # Unblur the fonts.
+      AppleFontSmoothing = 0;
+    };
+
     "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
       # Switch to Desktop 1-10, ^[1-90] by default.
       "118".enabled = true;
