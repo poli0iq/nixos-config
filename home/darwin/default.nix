@@ -1,5 +1,9 @@
 { config, lib, pkgs, ... }:
 {
+  imports = [
+    ./ghostty.nix
+  ];
+
   home.homeDirectory = "/Users/${config.home.username}";
 
   home.packages = with pkgs; [
