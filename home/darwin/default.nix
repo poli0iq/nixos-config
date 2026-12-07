@@ -28,6 +28,9 @@
     NSGlobalDomain = {
       # Unblur the fonts.
       AppleFontSmoothing = 0;
+
+      # Faster key repeat.
+      KeyRepeat = 2;
     };
 
     "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
