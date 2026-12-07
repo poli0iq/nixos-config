@@ -251,7 +251,7 @@ in
         {
           type = "os";
           key = "os";
-          format = "{3}";
+          format = "{pretty-name}";
         }
         {
           type = "host";
@@ -284,7 +284,7 @@ in
         {
           type = "wm";
           key = "wm";
-          format = "{1}";
+          format = "{process-name}";
         }
         {
           type = "terminal";
@@ -294,22 +294,22 @@ in
         {
           type = "cpu";
           key = "cpu";
-          format = "{1}";
+          format = "{name} ({core-types} / {cores-physical}c, {freq-max})";
         }
         {
           type = "gpu";
           key = "gpu";
-          format = "{2}";
+          format = "{name} ({core-count}c)";
         }
         {
           type = "memory";
           key = "memory";
-          format = "{1} / {2}";
+          format = "{used} / {total}";
         }
         {
           type = "disk";
           key = "disk";
-          format = "{1} / {2} ({9})";
+          format = "{size-used} / {size-total} ({filesystem})";
         }
         {
           type = "battery";
