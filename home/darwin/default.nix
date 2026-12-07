@@ -1,6 +1,11 @@
-{ config, lib, ... }:
+{ config, lib, pkgs, ... }:
 {
   home.homeDirectory = "/Users/${config.home.username}";
+
+  home.packages = with pkgs; [
+    # Fonts
+    iosevka
+  ];
 
   # y-xkb-ru-rulemak from ysoftwareab/xkb-for-macos,
   # plus Colemak keymaps under Command.
