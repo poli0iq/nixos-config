@@ -11,6 +11,9 @@
     iosevka
   ];
 
+  # Silence the "Last login" message on shell start.
+  home.file.".hushlogin".text = "";
+
   # y-xkb-ru-rulemak from ysoftwareab/xkb-for-macos,
   # plus Colemak keymaps under Command.
   home.activation.installRulemak = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
