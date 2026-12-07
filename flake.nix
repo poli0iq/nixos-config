@@ -92,11 +92,6 @@
             ./system/madoka
             lanzaboote.nixosModules.lanzaboote
           ];
-
-          mami = makeNixosConfiguration "mami" [
-            ./system/mami
-            lanzaboote.nixosModules.lanzaboote
-          ];
         };
 
       darwinConfigurations.sayaka = nix-darwin.lib.darwinSystem {
@@ -142,8 +137,6 @@
           "poli" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
 
           "poli@madoka" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
-
-          "poli@mami" = makeHomeConfiguration "x86_64-linux" "poli" [ ];
 
           "polina@madoka" = makeHomeConfiguration "x86_64-linux" "polina" [ { accountType = "work"; } ];
 
