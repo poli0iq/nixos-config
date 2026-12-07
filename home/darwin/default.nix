@@ -7,6 +7,7 @@
 {
   imports = [
     ./ghostty.nix
+    ./linearmouse.nix
   ];
 
   home.homeDirectory = "/Users/${config.home.username}";
