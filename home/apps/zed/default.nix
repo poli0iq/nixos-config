@@ -1,4 +1,7 @@
 { pkgs, lib, ... }:
+let
+  os = pkgs.stdenv.hostPlatform.parsed.kernel.name;
+in
 {
   programs.zed-editor = {
     enable = true;
@@ -69,6 +72,22 @@
           arguments = [ "start" ];
         };
       };
-    };
+    }
+    // {
+      linux = {
+        ui_font_family = "Adwaita Sans";
+        ui_font_size = 11;
+        buffer_font_family = "Adwaita Mono";
+        buffer_font_size = 11;
+      };
+
+      darwin = {
+        #ui_font_family = ".SystemUIFont";
+        ui_font_size = 15;
+        buffer_font_family = "Iosevka";
+        buffer_font_size = 14;
+      };
+    }
+    .${os};
   };
 }
