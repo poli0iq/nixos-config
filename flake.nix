@@ -122,7 +122,7 @@
                 { home.username = username; }
 
                 ./home
-                nvf.homeManagerModules.default
+                nvf.homeModules.default
                 nix-index-database.homeModules.nix-index
                 nur.modules.homeManager.default
               ]
