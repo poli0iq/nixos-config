@@ -40,6 +40,15 @@
     };
 
     "com.apple.symbolichotkeys".AppleSymbolicHotKeys = {
+      # This replaces the whole dict, and not all the hotkeys are on when missing.
+      # TODO: List all the hotkeys, so that nothing needed gets dropped on switch.
+
+      # Move left/right a space, ^<- and ^-> by default.
+      "79".enabled = true;
+      "80".enabled = true;
+      "81".enabled = true;
+      "82".enabled = true;
+
       # Switch to Desktop 1-10, ^[1-90] by default.
       "118".enabled = true;
       "119".enabled = true;
