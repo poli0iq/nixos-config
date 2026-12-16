@@ -14,13 +14,11 @@ in
       "wakatime"
     ];
 
-    userKeymaps = [
-      {
-        # Vim mode turns ctrl-w into a window prefix, override it back
-        context = "VimControl && !menu || !Editor && !Terminal";
-        bindings.ctrl-w = "pane::CloseActiveItem";
-      }
-    ];
+    userKeymaps = lib.optional (os == "linux") {
+      # Vim mode turns ctrl-w into a window prefix, override it back
+      context = "VimControl && !menu || !Editor && !Terminal";
+      bindings.ctrl-w = "pane::CloseActiveItem";
+    };
 
     userSettings = {
       title_bar.show_sign_in = false;
