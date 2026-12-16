@@ -14,11 +14,24 @@ in
       "wakatime"
     ];
 
-    userKeymaps = lib.optional (os == "linux") {
-      # Vim mode turns ctrl-w into a window prefix, override it back
-      context = "VimControl && !menu || !Editor && !Terminal";
-      bindings.ctrl-w = "pane::CloseActiveItem";
-    };
+    userKeymaps =
+      lib.optional (os == "linux") {
+        # Vim mode turns ctrl-w into a window prefix, override it back
+        context = "VimControl && !menu || !Editor && !Terminal";
+        bindings.ctrl-w = "pane::CloseActiveItem";
+      }
+      ++ lib.optional (os == "darwin") {
+        # Same as alt-N on Linux: tabs inside a pane, splits elsewhere
+        context = "Pane";
+        bindings = lib.mergeAttrsList (
+          lib.genList (i: {
+            "cmd-${toString (i + 1)}" = [
+              "pane::ActivateItem"
+              i
+            ];
+          }) 9
+        );
+      };
 
     userSettings = {
       title_bar.show_sign_in = false;
