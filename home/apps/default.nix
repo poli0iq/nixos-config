@@ -1,7 +1,5 @@
 {
   imports = [
     ./zed
-
-    ./firefox.nix
   ];
 }

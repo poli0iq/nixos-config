@@ -4,6 +4,7 @@
     ./solaar.nix
 
     ../apps/vscode
+    ../apps/firefox.nix
   ];
 
   home = {
