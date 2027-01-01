@@ -105,6 +105,9 @@
 
       # One workspace, but always visible
       workspaces-only-on-primary = false;
+
+      # Window controls on the left
+      button-layout = "close,minimize,maximize:";
     };
 
     "org/gnome/mutter/keybindings" = {
