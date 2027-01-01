@@ -24,6 +24,7 @@
       { package = middle-click-to-close-in-overview; }
       { package = caffeine; }
       { package = appindicator; }
+      { package = dash-to-dock; }
     ];
   };
 
