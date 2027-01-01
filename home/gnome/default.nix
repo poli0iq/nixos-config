@@ -15,7 +15,6 @@
     enable = true;
 
     extensions = with pkgs.gnomeExtensions; [
-      { package = inputs.albumwm.packages.${pkgs.stdenv.hostPlatform.system}.default; }
       { package = gsconnect; }
       { package = vitals; }
       { package = blur-my-shell; }
